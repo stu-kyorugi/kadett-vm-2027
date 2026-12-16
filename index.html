@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kadett-VM 2027 – Förslag på uttagningsmodell | STU Kyorugi</title>
+  <meta name="description" content="Beslutsunderlag för STU Landslagsledning (Kyorugi) inför Kadett-VM 2027 i Heraklion, Kreta (21–25 april 2027). Jämförelse av Spår A och Spår B samt process och kvaltävlingar.">
+  <style>
+    :root {
+      --blue: #0b3d91;
+      --blue-dark: #072963;
+      --blue-soft: #eef4fc;
+      --gold: #f5b800;
+      --gold-soft: #fff9e6;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green: #166534;
+      --green-bg: #f0fdf4;
+      --red: #991b1b;
+      --red-bg: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 2.75rem 1.25rem 2.25rem;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .badge.gold {
+      background: var(--gold);
+      color: #1e293b;
+      border-color: var(--gold);
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.65rem, 3.5vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    header.hero p.subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
+      max-width: 720px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.4rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .meta-strip span strong {
+      color: #fff;
+    }
+
+    nav.toc {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    nav.toc .container {
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      padding-top: 0.55rem;
+      padding-bottom: 0.55rem;
+    }
+
+    nav.toc a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav.toc a:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    main {
+      padding: 2rem 0 4rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 4rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--blue-dark);
+      margin: 0 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.15rem;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .info-box.safeguarding {
+      background: var(--gold-soft);
+      border-left-color: var(--gold);
+    }
+
+    ul.clean {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    ul.clean li {
+      margin-bottom: 0.45rem;
+    }
+
+    .qual-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .qual-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .qual-item strong {
+      display: block;
+      color: var(--blue-dark);
+    }
+
+    .qual-item .tag {
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .qual-item .tag.open {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .track-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .track-header {
+      padding: 1.1rem 1.35rem;
+      background: var(--blue-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .track-header.alt {
+      background: #f1f5f9;
+    }
+
+    .track-header h3 {
+      margin: 0 0 0.2rem;
+      color: var(--blue-dark);
+      font-size: 1.12rem;
+    }
+
+    .track-header p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .track-body {
+      padding: 1.15rem 1.35rem;
+      font-size: 0.93rem;
+      flex: 1;
+    }
+
+    .track-row {
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .track-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .track-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .pros, .cons {
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .pros {
+      background: var(--green-bg);
+      color: #14532d;
+    }
+
+    .cons {
+      background: var(--red-bg);
+      color: #7f1d1d;
+    }
+
+    .pros ul, .cons ul {
+      margin: 0.25rem 0 0;
+      padding-left: 1.1rem;
+    }
+
+    .pros li, .cons li {
+      margin-bottom: 0.3rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--blue-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.time {
+      width: 28%;
+      font-weight: 600;
+      color: var(--blue-dark);
+      white-space: nowrap;
+    }
+
+    tr.highlight td {
+      background: var(--blue-soft);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      background: #fff;
+    }
+
+    @media print {
+      nav.toc { display: none; }
+      header.hero { background: #0b3d91 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { background: #fff; }
+      .card, .track-card, .table-wrap { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge gold">STU Landslagsledning – Kyorugi</span>
+        <span class="badge">Beslutsunderlag</span>
+      </div>
+      <h1>Förslag inför Kadett-VM 2027 – Uttagningsmodell</h1>
+      <p class="subtitle">Översikt av gemensamma ramar, jämförelse mellan Spår A och Spår B samt process och anvisade kvaltävlingar inför världsmästerskapen för kadetter.</p>
+      <div class="meta-strip">
+        <span><strong>Mästerskap:</strong> Kadett-VM, 21–25 april 2027</span>
+        <span><strong>Plats:</strong> Heraklion, Kreta (Grekland)</span>
+        <span><strong>Senast uppdaterad:</strong> 2026-12-16</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Innehåll">
+    <div class="container">
+      <a href="#ramar">1. Gemensamma ramar</a>
+      <a href="#jamforelse">2. Spår A vs. Spår B</a>
+      <a href="#process-ll">3. Landslagsledningens process</a>
+      <a href="#deltagare">4. För deltagare &amp; coacher</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section id="ramar">
+      <h2><span class="num">1</span> Gemensamma ramar (gäller oavsett spår)</h2>
+      <div class="card">
+        <ul class="clean">
+          <li><strong>Behöriga årskullar:</strong> Födda <strong>2013–2015</strong> (12–14 år under 2027).</li>
+          <li><strong>Cutoff:</strong> 6 veckor före mästerskapet – <strong>senast 10 mars 2027</strong> (direkt efter Bulgaria Open).</li>
+          <li><strong>Inget automatiskt viktklassbyte:</strong> En etta har inte förtur till en högre viktklass även om den är tom. Klarar man inte sin kvalificerade vikt får man gå upp en klass, men konkurrerar då på samma villkor om den lediga platsen.</li>
+          <li><strong>Inga frimedaljer / tävling utan motstånd:</strong> Minst <strong>en vunnen match</strong> krävs för att en medalj ska räknas (lottas man direkt till semifinal eller final och förlorar första matchen räknas inte medaljen).</li>
+        </ul>
+
+        <h3 style="margin: 1.25rem 0 0.25rem; font-size: 1rem; color: var(--blue-dark);">Anvisade kvaltävlingar före cutoff (10 mars 2027)</h3>
+        <div class="qual-list">
+          <div class="qual-item">
+            <strong>NM i Kristianstad</strong>
+            Januari 2027 &middot; Sverige
+            <div><span class="tag">Regionalt mästerskap</span></div>
+          </div>
+          <div class="qual-item">
+            <strong>Poissy International Open</strong>
+            6 feb 2027 &middot; Poissy/Paris, Frankrike
+            <div><span class="tag open">ETU E2 &middot; Öppen på SimplyCompete</span></div>
+          </div>
+          <div class="qual-item">
+            <strong>Ev. ETU Grand Prix Open</strong>
+            Mitten av feb 2027 &middot; TBC
+            <div><span class="tag">E-klass (inväntar ETU-kalender)</span></div>
+          </div>
+          <div class="qual-item">
+            <strong>Italy Open 2027</strong>
+            19–21 feb 2027 &middot; Busto Arsizio, Italien
+            <div><span class="tag">WT G-klass &middot; DAEDO</span></div>
+          </div>
+          <div class="qual-item">
+            <strong>Serbia Open (Galeb Trophy)</strong>
+            27–28 feb 2027 &middot; Belgrad, Serbien
+            <div><span class="tag">WT G-klass &middot; DAEDO</span></div>
+          </div>
+          <div class="qual-item">
+            <strong>Bulgaria Open 2027</strong>
+            5–6 mars 2027 &middot; Sofia, Bulgarien
+            <div><span class="tag">WT G-1 (sista före cutoff)</span></div>
+          </div>
+        </div>
+
+        <div class="info-box safeguarding">
+          <strong>Safeguarding / Trygg Idrott:</strong> Utifrån <em>STU:s Trygg/Safe Taekwondo</em>, <em>WT Safeguarding Policy</em> och <em>RF:s riktlinjer för barn- och ungdomsidrott</em> är ett VM en för stor fysisk och mental risk för helt internationellt oerfarna 12–14-åringar. Även om man är etta på svenska rankingen kan man inte tas ut utan internationell tävlingserfarenhet (minst <strong>2 genomförda kvaltävlingar</strong>).
+        </div>
+      </div>
+    </section>
+
+    <section id="jamforelse">
+      <h2><span class="num">2</span> Jämförelse: Spår A vs. Spår B</h2>
+      <div class="grid-2">
+
+        <article class="track-card">
+          <div class="track-header">
+            <h3>Spår A – Tvåstegsmodell</h3>
+            <p>Ettor med utlandserfarenhet direktklara i Steg 1</p>
+          </div>
+          <div class="track-body">
+            <div class="track-row">
+              <div class="track-label">Grundprincip</div>
+              Behöriga <strong>ettor (2013–2014)</strong> efter SvC 1–3 &amp; SM 2026 som redan har <strong>tävlat utomlands</strong> tas ut direkt i Steg 1 (v.51–52).
+            </div>
+            <div class="track-row">
+              <div class="track-label">Ettor utan utlandserfarenhet</div>
+              Inte automatiskt uttagna – måste genomföra <strong>minst 2</strong> av kvaltävlingarna före 10 mars (Safeguarding).
+            </div>
+            <div class="track-row">
+              <div class="track-label">Tvåor, treor, klassbytare &amp; födda 2015</div>
+              Alla <strong>lediga viktklasser</strong> (där behörig etta saknas) hålls öppna t.o.m. 10 mars enligt Artikel 7.
+            </div>
+            <div class="track-row">
+              <div class="track-label">Uttagningsbesked</div>
+              <strong>Steg 1:</strong> v.51–52 (klara ettor)<br>
+              <strong>Steg 2:</strong> v.11 (övriga platser)
+            </div>
+            <div class="track-row">
+              <div class="pros">
+                <strong>Fördelar (+)</strong>
+                <ul>
+                  <li>Konsekvent med hur vi hanterade tidigt mästerskap inför Junior-VM 2026.</li>
+                  <li>Tidiga besked till meriterade ettor.</li>
+                  <li>Möjlighet till <strong>tidig anmälan (Early Bird)</strong>.</li>
+                  <li>Mindre rese- och kostnadspress i feb–mars.</li>
+                </ul>
+              </div>
+              <div class="cons">
+                <strong>Nackdelar (–)</strong>
+                <ul>
+                  <li>Starka tvåor i klasser med utlandserfaren etta får inte chansen att utmana under våren.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="track-card">
+          <div class="track-header alt">
+            <h3>Spår B – Ordinarie reglementsprincip för alla</h3>
+            <p>Ingen direktuttagning – gemensam cutoff 10 mars</p>
+          </div>
+          <div class="track-body">
+            <div class="track-row">
+              <div class="track-label">Grundprincip</div>
+              <strong>Ingen</strong> tas ut automatiskt efter SM. Ordinarie reglemente (Artikel 7 med skärningsregler) gäller för <strong>samtliga</strong> fram till gemensam cutoff 10 mars.
+            </div>
+            <div class="track-row">
+              <div class="track-label">Ettor utan utlandserfarenhet</div>
+              Samma som övriga – <strong>ingen etta</strong> blir uttagen utan att ha deltagit på <strong>minst 2</strong> av kvaltävlingarna före 10 mars (Safeguarding).
+            </div>
+            <div class="track-row">
+              <div class="track-label">Tvåor, treor, klassbytare &amp; födda 2015</div>
+              <strong>Alla viktklasser</strong> är öppna för konkurrens enligt Artikel 7 t.o.m. 10 mars (starka tvåor kan utmana ettorna).
+            </div>
+            <div class="track-row">
+              <div class="track-label">Uttagningsbesked</div>
+              <strong>Gemensamt beslut för hela truppen:</strong> v.11 (15–19 mars 2027)
+            </div>
+            <div class="track-row">
+              <div class="pros">
+                <strong>Fördelar (+)</strong>
+                <ul>
+                  <li>Full sportslig rättvisa och konkurrens i alla klasser.</li>
+                  <li>Helt i linje med ordinarie Artikel 7.</li>
+                  <li>Inga gränsdragningar kring vad som räknas som tidigare utlandserfarenhet.</li>
+                </ul>
+              </div>
+              <div class="cons">
+                <strong>Nackdelar (–)</strong>
+                <ul>
+                  <li>Senare besked för hela truppen (v.11) – 6 veckor är väldigt kort tid för att förbereda sig inför ett VM.</li>
+                  <li>Ökad skaderisk när utövarna måste gå skarpa internationella kvaltävlingar tätt inpå mästerskapet.</li>
+                  <li>Svårare att nyttja Early Bird-anmälan.</li>
+                  <li>Högre kostnads- och tidspress på familjerna i jan–mars.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="process-ll">
+      <h2><span class="num">3</span> Landslagsledningens (LL) process</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tidpunkt</th>
+              <th>Aktivitet (LL)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="time">v.50 (7–13 dec 2026)</td>
+              <td>Förfrågan + Google-formulär skickas ut till nuvarande ettor samt intresseanmälan till övriga (2:or, 3:or, klassbytare och nya kadetter födda 2015).</td>
+            </tr>
+            <tr>
+              <td class="time">v.51–52 (dec 2026)</td>
+              <td>Validering av inkomna uppgifter (ranking, årskull, utlandserfarenhet). <em>(Vid Spår A: beslut på Steg 1-uttagna och förberedelse för tidig anmälan / Early Bird.)</em></td>
+            </tr>
+            <tr>
+              <td class="time">Mitten av feb 2027<br><small style="font-weight:400; color:var(--muted);">(när VM-inbjudan släpps)</small></td>
+              <td><strong>Översyn av boende:</strong> När officiell inbjudan (Outline) publiceras ser LL över boendealternativ för truppen (samt ev. tidig anmälan vid Spår A för lägre avgift).</td>
+            </tr>
+            <tr>
+              <td class="time">v.10 (8–12 mars 2027)<br><small style="font-weight:400; color:var(--muted);">(efter Bulgaria Open / cutoff 10 mars)</small></td>
+              <td>Validering av alla som anmält intresse efter sista kvaltävlingen. Begäran om kompletterande uppgifter/resultat.</td>
+            </tr>
+            <tr>
+              <td class="time">v.11 (15–19 mars 2027)</td>
+              <td><strong>Slutgiltigt uttagningsbeslut</strong> och slutlig anmälan av hela VM-truppen.</td>
+            </tr>
+            <tr class="highlight">
+              <td class="time">v.16 (21–25 april 2027)</td>
+              <td><strong>Kadett-VM</strong> i Heraklion, Kreta (Grekland).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="deltagare">
+      <h2><span class="num">4</span> För deltagare &amp; coacher (inkl. kvaltävlingar)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tidpunkt</th>
+              <th>Vad som händer / Kvaltävlingar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="time">v.50 (7–13 dec 2026)</td>
+              <td>Registrering &amp; intresseanmälan öppnar via Google-formulär (nuvarande ettor samt övriga intresserade).</td>
+            </tr>
+            <tr>
+              <td class="time">v.51–52 (dec 2026)</td>
+              <td><em>(Vid Spår A:)</em> Besked till Steg 1-uttagna ettor (möjliggör tidig anmälan till lägre avgift).</td>
+            </tr>
+            <tr>
+              <td class="time">Januari 2027</td>
+              <td><strong>Kvaltävling 1:</strong> NM i Kristianstad <em>(Sverige)</em></td>
+            </tr>
+            <tr>
+              <td class="time">6 feb 2027 (v.5)</td>
+              <td><strong>Kvaltävling 2:</strong> Poissy International Open <em>(Poissy/Paris, Frankrike – ETU E2 Kadett/Junior, anmälan öppen på SimplyCompete)</em></td>
+            </tr>
+            <tr>
+              <td class="time">Mitten av feb 2027</td>
+              <td><strong>Boende &amp; ev. Kvaltävling 3:</strong> LL ser över boende när VM-inbjudan släpps och återkommer med info. Ev. ETU Grand Prix Open <em>(E-klass)</em>.</td>
+            </tr>
+            <tr>
+              <td class="time">19–21 feb 2027 (v.7)</td>
+              <td><strong>Kvaltävling 4:</strong> Italy Open <em>(Busto Arsizio, Italien – WT G-klass)</em></td>
+            </tr>
+            <tr>
+              <td class="time">27–28 feb 2027 (v.8)</td>
+              <td><strong>Kvaltävling 5:</strong> Serbia Open <em>(Belgrad, Serbien – WT G-klass)</em></td>
+            </tr>
+            <tr>
+              <td class="time">5–6 mars 2027 (v.9)</td>
+              <td><strong>Kvaltävling 6 (sista):</strong> Bulgaria Open <em>(Sofia, Bulgarien – WT G-1)</em></td>
+            </tr>
+            <tr>
+              <td class="time">v.10 (8–12 mars 2027)</td>
+              <td><strong>Cutoff (10 mars) &amp; komplettering:</strong> Intresseanmälda skickar in kompletterande resultat och uppgifter till LL.</td>
+            </tr>
+            <tr>
+              <td class="time">v.11 (15–19 mars 2027)</td>
+              <td><strong>Slutgiltigt uttagningsbesked</strong> och presentation av fullständig VM-trupp.</td>
+            </tr>
+            <tr class="highlight">
+              <td class="time">21–25 april 2027 (v.16)</td>
+              <td><strong>Kadett-VM</strong> i Heraklion, Kreta (Grekland).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Svenska Taekwondounionen (STU) &middot; Landslagsledning Kyorugi &middot; Senast uppdaterad 2026-12-16
+  </footer>
+
+</body>
+</html>
